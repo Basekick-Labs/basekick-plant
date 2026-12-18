@@ -50,13 +50,14 @@ function readSlice(): Row[] {
   })
 }
 
+/**
+ * Points per run. Arc answers a measurement that doesn't exist yet with no
+ * rows, so an error here (a timeout, a busy Arc) is never "empty": it fails the
+ * load, which would otherwise write every run again (Arc doesn't upsert).
+ */
 async function countByFault(): Promise<Map<number, number>> {
-  try {
-    const { rows } = await arcQuery(`SELECT fault, count(*) AS n FROM ${MEASUREMENT} GROUP BY fault`)
-    return new Map(rows.map((r) => [Number(r.fault), Number(r.n)]))
-  } catch {
-    return new Map() // the measurement doesn't exist before the first write
-  }
+  const { rows } = await arcQuery(`SELECT fault, count(*) AS n FROM ${MEASUREMENT} GROUP BY fault`, 40_000)
+  return new Map(rows.map((r) => [Number(r.fault), Number(r.n)]))
 }
 
 /**
@@ -78,6 +79,10 @@ export async function loadRuns(): Promise<string[]> {
     const n = have.get(f) ?? 0
     if (n === SAMPLES) {
       report.push(`run ${f}: present`)
+      continue
+    }
+    if (n > SAMPLES) {
+      report.push(`run ${f}: DUPLICATED (${n} of ${SAMPLES}); not rewritten`)
       continue
     }
     if (n > 0) {

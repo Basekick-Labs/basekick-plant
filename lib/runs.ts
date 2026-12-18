@@ -65,7 +65,13 @@ async function countByFault(): Promise<Map<number, number>> {
  * not patched: Arc doesn't upsert, so rewriting it would duplicate points.
  */
 export async function loadRuns(): Promise<string[]> {
-  const have = await countByFault()
+  let have = await countByFault()
+  // Arc buffers writes for a few seconds: a count soon after a load runs low.
+  const partial = () => [...have.values()].some((n) => n > 0 && n < SAMPLES)
+  for (let i = 0; partial() && i < 6; i++) {
+    await new Promise((ok) => setTimeout(ok, 5000))
+    have = await countByFault()
+  }
   const report: string[] = []
   const rows = readSlice()
   for (const f of FAULT_IDS) {

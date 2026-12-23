@@ -44,3 +44,7 @@ Then sign a `POST /_basekick/load` with that secret (as `lib/task-auth.ts` check
 
 - **Process:** J. J. Downs and E. F. Vogel, "A plant-wide industrial process control problem", *Computers & Chemical Engineering* 17(3), 1993.
 - **Data:** C. A. Rieth, B. D. Amsel, R. Tran, M. B. Cook, "Additional Tennessee Eastman Process Simulation Data for Anomaly Detection Evaluation", Harvard Dataverse, 2017, public domain.
+
+## License
+
+The code is MIT-licensed: see [LICENSE](LICENSE). Bundled data, fonts and models keep their own licences, which ship next to them.

@@ -256,7 +256,12 @@ export function ControlRoom({ mode, fault: fixedFault }: { mode: 'live' | 'repla
 
       {mode === 'live' && (
         <p className="text-center text-sm text-muted">
-          Want a particular fault? <Link href="/runs" className="text-accent hover:text-accent-strong">Replay any of the 20 runs</Link>.
+          Want a particular fault? <Link href="/runs" className="text-accent hover:text-accent-strong">Replay any of the 20 runs</Link>. Which
+          fault is this one?{' '}
+          <a href="https://faults-l6in.stl.basekick.dev" className="text-accent hover:text-accent-strong">
+            Ask pgvector
+          </a>
+          , on the same plant at the same moment.
         </p>
       )}
     </div>

@@ -27,7 +27,7 @@ export default async function RunsPage() {
     }),
   )
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink">Runs</h1>
       <p className="mb-8 mt-2 max-w-3xl text-body">
         One 48-hour simulation of each fault, plus the fault-free run. The fault switches on at 08:00. “First deviation” is

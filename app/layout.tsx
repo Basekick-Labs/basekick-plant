@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${wordmark.variable}`}>
       <body className="flex min-h-screen flex-col overflow-x-clip">
           <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
               <div className="flex items-center gap-3">
                 <a href="https://basekick.ai" aria-label="Basekick" className="shrink-0 rounded-md">
                   <Logo className="text-[20px]" />
@@ -51,12 +51,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/runs" className="rounded-full px-3 py-1.5 text-body hover:bg-tint hover:text-ink">
                   Runs
                 </Link>
+                <a
+                  href="https://faults-l6in.stl.basekick.dev"
+                  className="hidden rounded-full px-3 py-1.5 text-body hover:bg-tint hover:text-ink sm:inline"
+                >
+                  Which fault? ↗
+                </a>
               </nav>
             </div>
           </header>
           <main className="flex-1">{children}</main>
         <footer className="border-t border-white/[0.06] bg-night text-white">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
               <Logo dark />
               <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
